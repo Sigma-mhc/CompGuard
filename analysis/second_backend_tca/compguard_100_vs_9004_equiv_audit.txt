@@ -1,0 +1,22 @@
+CompGuard 1.0.0 vs 1.0.1.9004 Function-Equivalence Audit for Second-Backend Validation
+Date: 2026-12-13
+Context:
+  - Server execution of nc_second_backend_tca_v2.R ran under CompGuard 1.0.0 (recorded in nc_second_backend_tca_v2_env_lock.txt).
+  - Delivered package tarball and reference-policy verification ran under CompGuard 1.0.1.9004.
+  - Functions invoked by nc_second_backend_tca_v2.R from CompGuard namespace:
+      1. CompGuard:::.build_design()
+      2. CompGuard:::.signed_z_from_p()
+      3. CompGuard::camera_gls()
+    (Note: abundance and bulk-referenced variance-ratio gating in nc_second_backend_tca_v2.R are implemented directly in the script using the pre-fixed CompGuard thresholds <0.05 / >30%<0.02 and <0.20.)
+
+AST / Deparse Comparison Results (1.0.0 vs 1.0.1.9004):
+  1. CompGuard:::.build_design():
+       identical = TRUE (byte-for-byte identical body).
+  2. CompGuard:::.signed_z_from_p():
+       Mathematically identical (only R deparse formatting of 1e-300 literal).
+  3. CompGuard::camera_gls():
+       Lines only in 1.0.0: NONE (character(0)).
+       Lines added in 1.0.1.9004: Strictly upfront argument-validation guards checking block length/NA/alignment and numeric contrast index bounds before numerical estimation. All GLS Cholesky pre-whitening, empirical inter-gene correlation (VIF), and two-sided p-value/FDR calculations are 100% unchanged.
+
+Conclusion:
+  All valid calls to .build_design(), .signed_z_from_p(), and camera_gls() made during the server second-backend run produce identical numerical behavior under CompGuard 1.0.0 and delivered CompGuard 1.0.1.9004.

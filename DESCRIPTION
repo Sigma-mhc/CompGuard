@@ -1,0 +1,45 @@
+Package: CompGuard
+Title: Pan-Compartment Identifiability Diagnostics and Guarded GSEA for
+        Bulk RNA-Seq
+Version: 1.0.1.9004
+Authors@R: c(
+    person(given = "Huchao",
+           family = "Mao",
+           role = c("aut", "cre"),
+           email = "MaoHuchao777@wmu.edu.cn"),
+    person(given = "Wei",
+           family = "Chen",
+           role = "aut",
+           email = "chenweiuro@wmu.edu.cn"),
+    person(given = "Hang",
+           family = "Huang",
+           role = "aut",
+           email = "huanghang@wmu.edu.cn"),
+    person(given = "Yan",
+           family = "Zhang",
+           role = "aut",
+           email = "zhangyan@wmu.edu.cn"))
+Description: Provides an executable workflow for composition-aware pathway
+    analysis, with model interpretation plans, complete result-bundle export,
+    and deconvolution-backend-agnostic, pan-compartment pre-flight
+    identifiability diagnostics (conditional collinearity, QR matrix rank,
+    contrast estimability, target-compartment abundance and dilution gating,
+    cell-state and sub-lineage splitting checks, and three-contract donor-level
+    single-cell reference integrity auditing), exact GLS/Cholesky block
+    pre-whitened competitive gene-set testing (camera_gls), multi-compartment
+    guarded gene set enrichment analysis with cross-compartment FDR and leakage
+    auditing, GLOBOCAN 2022 incidence-weighted benchmark summaries, and
+    self-contained HTML audit reports.
+License: MIT + file LICENSE
+URL: https://github.com/Sigma-mhc/CompGuard
+BugReports: https://github.com/Sigma-mhc/CompGuard/issues
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+LazyData: true
+Depends: R (>= 4.1.0)
+Imports: stats, utils, tools, limma, edgeR, fgsea, ggplot2
+Suggests: testthat (>= 3.0.0), knitr, rmarkdown, msigdbr
+Config/testthat/edition: 3
+VignetteBuilder: knitr
+NeedsCompilation: no

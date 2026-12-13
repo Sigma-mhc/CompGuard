@@ -1,0 +1,19 @@
+# Declare global variables for R CMD check cleanliness (ggplot2 NSE & LazyData)
+utils::globalVariables(c(
+  ".data",
+  "epi10_cellsize_priors",
+  "compguard_lineage_dict",
+  "pan_cancer_incidence",
+  "NES_Raw",
+  "NES_Primary",
+  "stat_Raw",
+  "stat_Primary",
+  "tier",
+  "label",
+  "status",
+  "clr_nes_min",
+  "clr_nes_max",
+  "cell_type",
+  "cor_group",
+  "direction"
+))

@@ -1,0 +1,8 @@
+rule	sample_scope	diagnostic_stage	truth_free	n_total	n_fail_lt05	n_flagged	n_retained	coverage	failures_captured	sensitivity_capture_rate	miss_rate_fnr	false_positive_rate	flagged_failure_rate	retained_failure_count	retained_failure_rate	flagged_mean_rho	retained_mean_rho
+Abundance_GUARD_Wnnls	full_cohort	pre_analysis	TRUE	35	14	13	22	0.6285714	10	0.7142857	0.2857143	0.1428571	0.7692308	4	0.1818182	0.3179938	0.6722423
+Abundance_GUARD_Wuse	full_cohort	pre_analysis	TRUE	35	14	13	22	0.6285714	10	0.7142857	0.2857143	0.1428571	0.7692308	4	0.1818182	0.3179938	0.6722423
+Bulk_VarRatio_lt_0.20_CompGuard	matched_subset	post_reconstruction	TRUE	35	14	23	12	0.3428571	10	0.7142857	0.2857143	0.6190476	0.4347826	4	0.3333333	0.5167914	0.5864206
+Joint_FullAbund_or_BulkVar_lt_0.20	full_cohort_abund+matched_bulkvar	combined	TRUE	35	14	26	9	0.2571429	13	0.9285714	0.0714286	0.6190476	0.5000000	1	0.1111111	0.4663282	0.7554128
+Abundance_GUARD_MatchedSubset_Sensitivity	matched_subset	pre_analysis_sensitivity	TRUE	35	14	4	31	0.8857143	4	0.2857143	0.7142857	0.0000000	1.0000000	10	0.3225806	0.3460849	0.5657713
+Joint_MatchedAbund_or_BulkVar_lt_0.20_Sensitivity	matched_subset	combined_sensitivity	TRUE	35	14	24	11	0.3142857	11	0.7857143	0.2142857	0.6190476	0.4583333	3	0.2727273	0.5147270	0.5972547
+Retrospective_Truth_VarRatio_lt_0.25	matched_subset	retrospective_mechanistic	FALSE	35	14	26	9	0.2571429	11	0.7857143	0.2142857	0.7142857	0.4230769	3	0.3333333	0.5115582	0.6247486

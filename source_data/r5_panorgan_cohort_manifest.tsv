@@ -1,0 +1,17 @@
+cohort	organ_system	contrast_tier	n_cells	n_units	n_donors	n_ctrl	n_case	n_lineages	benchmark_ready
+AML	Hematopoietic_Lymphoid	TierA_Tumor_vs_Normal	503542	80	80	40	40	5	True
+BCC_ICI	Skin_Epithelial	TierB_Within_Tumor_Subtype	74050	14	14	7	7	7	True
+BRCA_Global	Breast_Reproductive	TierA_Tumor_vs_Normal	421881	55	55	0	55	7	False
+BRCA_MT	Breast_Reproductive	TierA_Tumor_vs_Normal	67087	31	26	5	26	6	True
+COAD_Extended	Digestive_Lower	TierA_Tumor_vs_Normal	353195	62	61	55	7	8	True
+GBM_CNS	Central_Nervous_System	TierB_Within_Tumor_Subtype	563798	40	40	16	24	7	True
+HNSC_Full	Head_and_Neck	TierA_Tumor_vs_Normal	39508	29	20	9	20	0	True
+LBCL	Hematopoietic_Lymphoid	TierA_Tumor_vs_Normal	334170	55	55	15	40	7	True
+LIHC_Full	Hepatobiliary	TierA_Tumor_vs_Normal	63101	18	10	8	10	6	True
+LUAD_Core	Respiratory	TierA_Tumor_vs_Normal	529174	100	100	50	50	6	True
+LUSC_Core	Respiratory	TierA_Tumor_vs_Normal	294429	90	90	50	40	6	True
+MM	Hematopoietic_Lymphoid	TierA_Tumor_vs_Normal	49618	51	51	11	40	5	True
+PRAD_24	Male_Genitourinary	TierB_Within_Tumor_Subtype	68233	24	24	0	24	8	False
+SKCM_ICI	Skin_Neural_Crest	TierB_Within_Tumor_Subtype	19600	51	51	34	17	3	True
+STAD	Digestive_Upper	TierA_Tumor_vs_Normal	217189	52	52	25	27	8	True
+THCA	Endocrine	TierA_Tumor_vs_Normal	100781	13	7	6	7	8	True

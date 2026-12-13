@@ -1,0 +1,80 @@
+---
+title: "Composition-aware pathway analysis with CompGuard"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Composition-aware pathway analysis with CompGuard}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE, comment="#>")
+```
+
+## Choose the biological question
+
+Whole-tissue, composition-conditional bulk and estimated compartment-expression
+models answer distinct questions. CompGuard audits model eligibility, executes
+available analyses and keeps those interpretations visible in its output.
+
+## Run a complete example
+
+```{r run}
+library(CompGuard)
+ex <- simulate_compguard_example(n_genes=320, n_samples=24, seed=42)
+result <- run_multi_compartment_gsea(
+  counts=ex$counts, group=ex$group, P=ex$P_RNA, P_type="P_RNA",
+  Z_list=ex$Z_list, ref_meta=ex$ref_meta, pathways=ex$pathways,
+  gsea_engine="fry"
+)
+print(result)
+```
+
+## Inspect the execution and interpretation plan
+
+```{r plan}
+plan <- summarize_analysis_plan(result)
+knitr::kable(plan[, c("compartment", "model", "execution_status", "estimand", "selection_status")])
+```
+
+The plan includes reasons and next steps. `REFERENCE_CHECKS_PASSED` means that
+supplied metadata passed the implemented reference checks. The default
+comparator follows the audit rules; it is not a validated accuracy optimum.
+A guarded compartment does not remove eligible whole-tissue analyses.
+
+## Export a reviewable bundle
+
+```{r export}
+bundle <- export_compguard_results(result, tempfile("compguard_example_"))
+list.files(bundle)
+```
+
+Open `report.html`. Full tables accompany the visual report, including skipped
+model reasons, compartment audits, local and global BH-adjusted P values and
+leakage flags. The RDS preserves the result; session and setting files record
+the runtime. Raw-data reruns additionally require the original input matrices.
+Export refuses an existing directory.
+
+## Start with an audit or a single target
+
+```{r audit}
+aud <- audit_composition(ex$P_RNA, ex$group, ref_meta=ex$ref_meta,
+                         target_lineage="T_NK")
+summarize_analysis_plan(aud)
+```
+
+For one target, use `run_guarded_gsea()` with `Z_target` and `target_lineage`.
+For fraction-only inputs, omit `Z_list`; the plan will show that target
+expression was not supplied while eligible bulk analyses still run.
+
+Cell-count fractions may be rescaled using `rescale_to_rna_frac()` as an
+explicit sensitivity analysis. The prior is opt-in; its epithelial benchmark
+does not establish a universal RNA-content constant.
+
+## Interpret pathway evidence
+
+Ranking, significant directional calls and null calibration are separate
+endpoints. Global BH adjustment uses the selected engine's P values and retains
+its calibration and dependence assumptions. Additional engines use shared
+inputs and provide sensitivity comparisons. GUARD overrides are optional,
+explicit and labeled exploratory; the example above uses the guarded defaults.
