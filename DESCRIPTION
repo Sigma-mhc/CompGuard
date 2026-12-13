@@ -1,7 +1,7 @@
 Package: CompGuard
 Title: Pan-Compartment Identifiability Diagnostics and Guarded GSEA for
         Bulk RNA-Seq
-Version: 1.0.1.9004
+Version: 1.1.0
 Authors@R: c(
     person(given = "Huchao",
            family = "Mao",

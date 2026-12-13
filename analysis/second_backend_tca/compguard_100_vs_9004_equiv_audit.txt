@@ -2,7 +2,7 @@ CompGuard 1.0.0 vs 1.0.1.9004 Function-Equivalence Audit for Second-Backend Vali
 Date: 2026-12-13
 Context:
   - Server execution of nc_second_backend_tca_v2.R ran under CompGuard 1.0.0 (recorded in nc_second_backend_tca_v2_env_lock.txt).
-  - Delivered package tarball and reference-policy verification ran under CompGuard 1.0.1.9004.
+  - Delivered package tarball and reference-policy verification ran under CompGuard 1.1.0 (code-identical public release of audited candidate 1.0.1.9004; only DESCRIPTION version/author/URL metadata updated).
   - Functions invoked by nc_second_backend_tca_v2.R from CompGuard namespace:
       1. CompGuard:::.build_design()
       2. CompGuard:::.signed_z_from_p()

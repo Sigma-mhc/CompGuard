@@ -2,7 +2,7 @@
 
 **Pan-organ benchmarking and CompGuard diagnostics define failure boundaries of bulk tumor pathway composition adjustment**
 
-`CompGuard` (v1.0.1.9004) is an open-source R framework connecting pre-analysis composition and reference diagnostics, correlation-aware pathway testing (`camera_gls()` and `fry`), and auditable multi-model reporting across solid and hematologic malignancies.
+`CompGuard` (v1.1.0) is an open-source R framework connecting pre-analysis composition and reference diagnostics, correlation-aware pathway testing (`camera_gls()` and `fry`), and auditable multi-model reporting across solid and hematologic malignancies.
 
 ## Installation
 
@@ -47,7 +47,7 @@ export_compguard_results(result, "compguard_example_results")
 
 Open `compguard_example_results/report.html` to inspect the full pathway concordance table, execution diagnostics, audit flags, analysis plan, recorded settings, session info, and manifest.
 
-## Reference-audit contracts & gating policies (v1.0.1.9004)
+## Reference-audit contracts & gating policies (v1.1.0)
 
 CompGuard separates three reference metadata contracts:
 - `source_ref_meta`: audits the available source-atlas training pool (diagnostic only).
@@ -59,7 +59,7 @@ Under the default `reference_policy = "comparison"`, quantity- or donor-sparsity
 ## Repository layout & reproducibility
 
 - `R/`, `man/`, `data/`, `tests/`, `vignettes/`: Complete `CompGuard` R package (13 exported functions, 3 built-in datasets, 216 passing `testthat` assertions, `R CMD check --no-manual` Status: OK).
-- `analysis/second_backend_tca/`: Audit-hardened frequentist second-backend validation (`NNLS + TCA v1.2.1` + stabilized measured-`P_RNA` oracle control arm) across six cohorts representing five organ systems (35 powered cohort-compartment pairs, 25,920 per-pathway records, 95-file input SHA-256 manifest, frozen `frozen_7_5_1_Hallmarks.rds`, `CompGuard` 1.0.0 vs 1.0.1.9004 AST equivalence audit, and 7-row × 18-column confusion rebuild scripts).
+- `analysis/second_backend_tca/`: Audit-hardened frequentist second-backend validation (`NNLS + TCA v1.2.1` + stabilized measured-`P_RNA` oracle control arm) across six cohorts representing five organ systems (35 powered cohort-compartment pairs, 25,920 per-pathway records, 95-file input SHA-256 manifest, frozen `frozen_7_5_1_Hallmarks.rds`, `CompGuard` 1.0.0 vs 1.1.0 / candidate 1.0.1.9004 AST equivalence audit, and 7-row × 18-column confusion rebuild scripts).
   - Offline 7×18 confusion table verification:
     ```bash
     Rscript analysis/second_backend_tca/rebuild_confusion_7rows.R \

@@ -1,3 +1,8 @@
+# CompGuard 1.1.0
+
+- Official submission release (code-identical to audited release candidate `1.0.1.9004`, with updated `DESCRIPTION` author/URL metadata and clean semantic version `1.1.0`).
+- Includes all three explicit reference-audit contracts (`source_ref_meta`, `ref_meta`, `reference_manifest`), `comparison`/`strict` policy routing, physical `Other` cell counting, native `camera_gls()`, and 216 passing `testthat` assertions.
+
 # CompGuard 1.0.1.9001 (audit candidate)
 
 - Preserve study contrast tiers, resolve TCGA aliases and validate sample identifiers and GLS contrasts.
